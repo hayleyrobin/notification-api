@@ -20,9 +20,7 @@ public class NotificationManager {
 
         // guard
         if(selectedService == null){
-            throw new IllegalArgumentException(
-                "Unsupported notification type: " + notificationType
-            );
+            throw new IllegalArgumentException("Unsupported notification type: " + notificationType);
         }
         selectedService.send(recipient, message);
     }
