@@ -14,13 +14,4 @@ public class NotificationApiApplication {
 		SpringApplication.run(NotificationApiApplication.class, args);
 	}
 
-	/* Test */
-	@Bean
-	CommandLineRunner test(NotificationManager manager) {
-		return args -> {
-			manager.notifyUser("email", "hayley@example.com", "Interview tomorrow!");
-			manager.notifyUser("sms", "555-1234", "Your order is ready!");
-		};
-	}
-
 }
