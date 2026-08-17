@@ -1,12 +1,18 @@
 package com.hayley.notification.controller;
 
+import java.util.List;
+
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.hayley.notification.dto.NotificationRequest;
+import com.hayley.notification.dto.NotificationResponse;
+import com.hayley.notification.entity.Notification;
 import com.hayley.notification.manager.NotificationManager;
 
 /*  Controller: HTTP request-handling classes; 
@@ -31,5 +37,15 @@ public class NotificationController {
         notificationManager.notifyUser(request.getType(), request.getRecipient(), request.getMessage());
 
         return ResponseEntity.ok("Notification sent successfully");
+    }
+
+    @GetMapping
+    public List<NotificationResponse> getAllNotifications() {
+        return notificationManager.getAllNotifications();
+    }
+
+    @GetMapping("/{id}")
+    public NotificationResponse getNotificationById( @PathVariable Long id) {
+        return notificationManager.getNotificationById(id);
     }
 }
