@@ -43,15 +43,9 @@ public class NotificationManager {
     public List<NotificationResponse> getAllNotifications() {
         List<Notification> notifications = notificationRepository.findAll();
         
-        return notifications.stream()
-            .map(notification -> new NotificationResponse(
-                notification.getId(),
-                notification.getType(),
-                notification.getRecipient(),
-                notification.getMessage(),
-                notification.getCreatedAt()
-                )
-            )
+        return notifications
+            .stream()
+            .map(notification -> mapToResponse(notification))
             .toList();  // List<NotificationResponse>
     }
 
@@ -60,12 +54,15 @@ public class NotificationManager {
         .findById(id)
         .orElseThrow(() -> new NotificationNotFoundException("Notification not found with id: " + id));
 
-        return new NotificationResponse(
-            notification.getId(), 
-            notification.getType(), 
-            notification.getRecipient(), 
-            notification.getMessage(), 
-            notification.getCreatedAt()
-        );
+        return mapToResponse(notification);
     }
+    private NotificationResponse mapToResponse(Notification notification) {
+    return new NotificationResponse(
+        notification.getId(),
+        notification.getType(),
+        notification.getRecipient(),
+        notification.getMessage(),
+        notification.getCreatedAt()
+    );
+}
 }
