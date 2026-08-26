@@ -3,6 +3,7 @@ package com.hayley.notification.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -36,7 +37,7 @@ public class NotificationController {
         this.notificationManager = notificationManager;
     }
 
-    // adds an HttpStatusCode status code
+    // adds an HttpStatusCode status code sent to client
     @PostMapping
     public ResponseEntity<String> sendNotification(@Valid @RequestBody NotificationRequest request){
         notificationManager.notifyUser(request.getType(), request.getRecipient(), request.getMessage());
@@ -61,4 +62,11 @@ public class NotificationController {
     public NotificationResponse updateNotification( @PathVariable Long id, @Valid @RequestBody UpdateNotificationRequest request){
         return notificationManager.updateNotification(id, request);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteNotfication( @PathVariable Long id){
+        notificationManager.deleteNotification(id);
+        return ResponseEntity.ok("Notification deleted successfully");
+    }
+
 }

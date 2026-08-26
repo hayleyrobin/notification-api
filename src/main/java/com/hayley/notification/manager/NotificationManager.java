@@ -81,6 +81,15 @@ public class NotificationManager {
         return mapToResponse(updated);
     }
 
+    public void deleteNotification(Long id){
+
+        Notification notification = notificationRepository
+                                    .findById(id)
+                                    .orElseThrow(() -> new NotificationNotFoundException("Notification not found with id: " + id));
+        
+        notificationRepository.delete(notification);
+    }
+
     private NotificationResponse mapToResponse(Notification notification) {
         return new NotificationResponse(
             notification.getId(),
