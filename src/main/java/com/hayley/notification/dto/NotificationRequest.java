@@ -1,5 +1,8 @@
 package com.hayley.notification.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 /* A DTO is an object used to carry data into or out of your API. 
     For this json request:
     {
@@ -11,8 +14,14 @@ package com.hayley.notification.dto;
 */
 
 public class NotificationRequest {
+    @NotBlank(message = "Type is required")
     private String type;
+
+    @NotBlank(message = "Recipient is required")
     private String recipient;
+
+    @NotBlank(message = "Message is required")
+    @Size(max = 500, message = "Message cannot exceed 500 characters")
     private String message;
 
     public String getType() { return type; }

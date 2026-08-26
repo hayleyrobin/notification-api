@@ -15,6 +15,8 @@ import com.hayley.notification.dto.NotificationResponse;
 import com.hayley.notification.entity.Notification;
 import com.hayley.notification.manager.NotificationManager;
 
+import jakarta.validation.Valid;
+
 /*  Controller: HTTP request-handling classes; 
     RestController: Tells Spring this bean handles HTTP requests and returns response data.  
     @RequestMapping("/notifications"): sets the base URL
@@ -33,7 +35,7 @@ public class NotificationController {
 
     // adds an HttpStatusCode status code
     @PostMapping
-    public ResponseEntity<String> sendNotification(@RequestBody NotificationRequest request){
+    public ResponseEntity<String> sendNotification(@Valid @RequestBody NotificationRequest request){
         notificationManager.notifyUser(request.getType(), request.getRecipient(), request.getMessage());
 
         return ResponseEntity.ok("Notification sent successfully");
