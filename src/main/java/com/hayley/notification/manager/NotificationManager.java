@@ -7,6 +7,7 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 
 import com.hayley.notification.dto.NotificationResponse;
+import com.hayley.notification.dto.UpdateNotificationRequest;
 import com.hayley.notification.entity.Notification;
 import com.hayley.notification.exception.NotificationNotFoundException;
 import com.hayley.notification.repository.NotificationRepository;
@@ -56,13 +57,37 @@ public class NotificationManager {
 
         return mapToResponse(notification);
     }
+
+    public List<NotificationResponse> getNotificationsByType(String type){
+        List<Notification> notificationsType = notificationRepository.findByType(type);
+
+        return notificationsType
+            .stream()
+            .map(this::mapToResponse)
+            .toList();
+    }
+
+    public NotificationResponse updateNotification(Long id, UpdateNotificationRequest request){
+        Notification notification = notificationRepository
+                .findById(id)
+                .orElseThrow(() -> new NotificationNotFoundException("Notification not found with id: " + id));
+        
+        // if notification exists, update and save
+        notification.setType(request.getType());
+        notification.setRecipient(request.getRecipient());
+        notification.setMessage(request.getMessage());
+
+        Notification updated = notificationRepository.save(notification);
+        return mapToResponse(updated);
+    }
+
     private NotificationResponse mapToResponse(Notification notification) {
-    return new NotificationResponse(
-        notification.getId(),
-        notification.getType(),
-        notification.getRecipient(),
-        notification.getMessage(),
-        notification.getCreatedAt()
-    );
-}
+        return new NotificationResponse(
+            notification.getId(),
+            notification.getType(),
+            notification.getRecipient(),
+            notification.getMessage(),
+            notification.getCreatedAt()
+        );
+    }
 }
