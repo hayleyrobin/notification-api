@@ -40,7 +40,7 @@ public class NotificationController {
     // adds an HttpStatusCode status code sent to client
     @PostMapping
     public ResponseEntity<String> sendNotification(@Valid @RequestBody NotificationRequest request){
-        notificationManager.notifyUser(request.getType(), request.getRecipient(), request.getMessage());
+        notificationManager.notifyUser(request.getType(), request.getRecipient(), request.getMessage(), request.getUserId());
 
         return ResponseEntity.ok("Notification sent successfully");
     }

@@ -24,6 +24,8 @@ public class NotificationRequest {
     @Size(max = 500, message = "Message cannot exceed 500 characters")
     private String message;
 
+    private Long userId; // just userID; our service layer is responsible for finding the actual User entity.
+
     public String getType() { return type; }
 
     public void setType(String type){
@@ -40,5 +42,12 @@ public class NotificationRequest {
 
     public void setMessage(String message){
         this.message = message;
+    }
+
+    public Long getUserId(){
+        return userId;
+    }
+    public void setUserId(Long userId){
+        this.userId = userId;
     }
 }
