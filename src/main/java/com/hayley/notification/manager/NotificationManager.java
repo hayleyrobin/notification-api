@@ -71,7 +71,7 @@ public class NotificationManager {
     }
 
     public NotificationResponse getNotificationById(Long id){
-        Notification notification= notificationRepository
+        Notification notification = notificationRepository
         .findById(id)
         .orElseThrow(() -> new NotificationNotFoundException("Notification not found with id: " + id));
 
@@ -84,6 +84,15 @@ public class NotificationManager {
         return notificationsType
             .stream()
             .map(this::mapToResponse)
+            .toList();
+    }
+
+    public List<NotificationResponse> getNotificationsByUserAndType(Long userId, String type) {
+        List<Notification> notifications = notificationRepository.findByUserAndType(userId, type);
+
+        return notifications
+            .stream()
+            .map(notification -> mapToResponse(notification))
             .toList();
     }
 

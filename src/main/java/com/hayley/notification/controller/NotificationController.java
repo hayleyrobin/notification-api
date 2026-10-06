@@ -58,6 +58,11 @@ public class NotificationController {
         return notificationManager.getNotificationById(id);
     }
 
+    @GetMapping("/user/{userId}")
+    public List<NotificationResponse> getNotificationsByUserAndType( @PathVariable Long userId, @RequestParam String type) {
+        return notificationManager.getNotificationsByUserAndType(userId, type);
+    }
+
     @PutMapping("/{id}")
     public NotificationResponse updateNotification( @PathVariable Long id, @Valid @RequestBody UpdateNotificationRequest request){
         return notificationManager.updateNotification(id, request);
