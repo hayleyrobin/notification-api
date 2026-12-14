@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.hayley.notification.dto.NotificationResponse;
@@ -61,13 +63,10 @@ public class NotificationManager {
 
     }
 
-    public List<NotificationResponse> getAllNotifications() {
-        List<Notification> notifications = notificationRepository.findAll();
-        
-        return notifications
-            .stream()
-            .map(notification -> mapToResponse(notification))
-            .toList();  // List<NotificationResponse>
+    public Page<NotificationResponse> getAllNotifications(Pageable pageable) {
+        Page<Notification> notifications = notificationRepository.findAll(pageable);
+
+        return notifications.map(this::mapToResponse);
     }
 
     public NotificationResponse getNotificationById(Long id){

@@ -2,6 +2,7 @@ package com.hayley.notification.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -46,11 +47,11 @@ public class NotificationController {
     }
 
     @GetMapping
-    public List<NotificationResponse> getAllNotifications(@RequestParam(required = false) String type) {
+    public List<NotificationResponse> getAllNotifications(@RequestParam(required = false) String type, Pageable pageable) {
         if(type != null){
              return notificationManager.getNotificationsByType(type);
         }
-        return notificationManager.getAllNotifications();
+        return notificationManager.getAllNotifications(pageable).getContent();
     }
 
     @GetMapping("/{id}")
