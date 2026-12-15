@@ -6,6 +6,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Notification {
@@ -18,6 +20,10 @@ public class Notification {
     private String type;
     private String message;
     private LocalDateTime createdAt;
+
+    @ManyToOne // Many Notification entities can reference the same User.
+    @JoinColumn(name = "user_id") // Store that relationship using a foreign-key column called user_id in the NOTIFICATION table.
+    private User user;
 
     public Notification(){}
 
@@ -66,5 +72,13 @@ public class Notification {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }
